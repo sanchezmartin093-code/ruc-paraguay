@@ -1,6 +1,9 @@
 # Validador de RUC paraguayo (Módulo 11)
 
-Herramienta open source y sin dependencias para **validar el dígito verificador de un RUC de Paraguay** y calcular el DV esperado con el algoritmo Módulo 11.
+Herramientas open source y sin dependencias mantenidas por **AMPARAL**:
+
+- **Validador de RUC paraguayo (Módulo 11):** valida el dígito verificador de un RUC y calcula el DV esperado. Demo: <https://sanchezmartin093-code.github.io/ruc-paraguay/>
+- **Calculadora de IVA Paraguay (10% y 5%):** suma IVA a una base o extrae el IVA incluido de un total en guaraníes. Demo: <https://sanchezmartin093-code.github.io/ruc-paraguay/iva-paraguay/>
 
 - **Demo web:** <https://sanchezmartin093-code.github.io/ruc-paraguay/>
 - **Librería:** [`ruc.js`](ruc.js) (ESM, JavaScript puro)
@@ -27,12 +30,21 @@ Ejemplo: `80012345` → `5×2 + 4×3 + 3×4 + 2×5 + 1×6 + 0×7 + 0×8 + 8×9 =
 
 ## Uso
 
+### Validador de RUC
+
 ```js
 import { validateRuc, calculateDv, validateRucOrCi } from "./ruc.js";
 
 validateRuc("80012345-0"); // { valid: true, base: "80012345", dv: 0, expectedDv: 0 }
 calculateDv("80012345");   // 0
 validateRucOrCi("4.123.456"); // { valid: true, kind: "CI", value: "4123456" }
+```
+
+### Calculadora de IVA
+
+```js
+import { addIva, extractIva } from "./iva-paraguay/iva.js";
+addIva(1000000, 10); // { base: 1000000, rate: 10, iva: 100000, total: 1100000 }
 ```
 
 ## Autor

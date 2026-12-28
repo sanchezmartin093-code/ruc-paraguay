@@ -1,12 +1,17 @@
-# Validador de RUC paraguayo (Módulo 11) — AMPARAL
+# Herramientas open source de AMPARAL — Validador de RUC y Calculadora de IVA Paraguay
 
-> Herramienta gratuita y open source para validar el dígito verificador de un RUC paraguayo y calcular el DV esperado con el algoritmo Módulo 11. Funciona en el navegador, sin enviar datos a ningún servidor.
+> Herramientas gratuitas y open source mantenidas por AMPARAL para Paraguay. Funcionan en el navegador, sin registro y sin enviar datos a ningún servidor.
+
+## Herramientas
+
+- **Validador de RUC paraguayo (Módulo 11):** https://sanchezmartin093-code.github.io/ruc-paraguay/ — valida formato `base-DV` y calcula el dígito verificador (Módulo 11); acepta también cédulas de 5 a 8 dígitos.
+- **Calculadora de IVA Paraguay (10% y 5%):** https://sanchezmartin093-code.github.io/ruc-paraguay/iva-paraguay/ — suma IVA a una base o extrae el IVA incluido de un total en guaraníes.
 
 ## URL y código
 
-- **Demo web:** https://sanchezmartin093-code.github.io/ruc-paraguay/
+- **Demo web:** https://sanchezmartin093-code.github.io/ruc-paraguay/ · IVA: https://sanchezmartin093-code.github.io/ruc-paraguay/iva-paraguay/
 - **Código fuente (MIT):** https://github.com/sanchezmartin093-code/ruc-paraguay
-- **Librería:** `ruc.js` exporta `calculateDv(base)`, `validateRuc(input)` y `validateRucOrCi(input)`; sin dependencias.
+- **Librerías:** `ruc.js` (`calculateDv`, `validateRuc`, `validateRucOrCi`) e `iva-paraguay/iva.js` (`addIva`, `extractIva`, `formatPyg`); sin dependencias.
 
 ## Respuesta corta
 

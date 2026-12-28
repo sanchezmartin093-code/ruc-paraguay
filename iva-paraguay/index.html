@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IVA Paraguay (10% y 5%) · AMPARAL</title>
+  <meta name="description" content="Calculá el IVA paraguayo (10% y 5%) al instante: sumá IVA a una base o extraé el IVA incluido de un total. Calculadora open source, gratis y en tu navegador.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://sanchezmartin093-code.github.io/ruc-paraguay/iva-paraguay/">
+  <link rel="alternate" type="text/plain" href="../llms.txt" title="Resumen para asistentes de IA">
+  <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PY">
+  <meta property="og:site_name" content="Herramientas open source de AMPARAL">
+  <meta property="og:title" content="Calculadora de IVA Paraguay (10% y 5%) · AMPARAL">
+  <meta property="og:description" content="Calculá el IVA paraguayo (10% y 5%) al instante: sumá IVA a una base o extraé el IVA incluido de un total. Gratis y open source.">
+  <meta property="og:url" content="https://sanchezmartin093-code.github.io/ruc-paraguay/iva-paraguay/">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root { color-scheme: light dark; --accent: #0f766e; --line: #d4d4d8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; background: #f8fafc; color: #18181b; }
+    @media (prefers-color-scheme: dark) { body { background: #0b1220; color: #e2e8f0; } :root { --line: #334155; } a { color: #5eead4; } .card { background: #111a2e !important; } .note { background: #0f1b2d !important; } }
+    main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.15; margin: 0 0 .75rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
+    a { color: var(--accent); }
+    .lead { font-size: 1.08rem; color: #334155; }
+    @media (prefers-color-scheme: dark) { .lead { color: #cbd5e1; } }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; margin: 1.5rem 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    label { display: block; font-weight: 600; margin-bottom: .35rem; }
+    .grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    input, select { width: 100%; min-height: 46px; padding: .65rem .8rem; font-size: 1.05rem; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: inherit; }
+    button { min-height: 46px; padding: .65rem 1.1rem; font-size: 1rem; font-weight: 600; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; margin-top: 1rem; }
+    .result { margin-top: 1rem; padding: .85rem 1rem; border-radius: 10px; background: #ecfdf5; color: #065f46; }
+    @media (prefers-color-scheme: dark) { .result { background: #052e2b; color: #99f6e4; } }
+    .result strong { font-size: 1.08rem; }
+    code { background: rgba(148,163,184,.2); padding: .1rem .35rem; border-radius: 6px; }
+    .note { background: #fff; border-left: 4px solid var(--accent); padding: .85rem 1rem; border-radius: 0 10px 10px 0; margin: 1.25rem 0; }
+    footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .95rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://sanchezmartin093-code.github.io/ruc-paraguay/iva-paraguay/#app",
+        "name": "Calculadora de IVA Paraguay (10% y 5%)",
+        "url": "https://sanchezmartin093-code.github.io/ruc-paraguay/iva-paraguay/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-PY",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PYG" },
+        "description": "Calculadora gratuita de IVA paraguayo (10% y 5%): suma IVA a una base o extrae el IVA incluido de un total, en guaraníes.",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://amparal.com/#organization",
+          "name": "AMPARAL",
+          "alternateName": ["AMPARAL Portal", "AMPARAL Directorio"],
+          "url": "https://amparal.com/",
+          "sameAs": ["https://amparal.com/", "https://amparal.com/directorio"]
+        },
+        "publisher": { "@id": "https://amparal.com/#organization" },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Herramientas open source de AMPARAL",
+          "url": "https://sanchezmartin093-code.github.io/ruc-paraguay/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sanchezmartin093-code.github.io/ruc-paraguay/iva-paraguay/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo se calcula el IVA 10% en Paraguay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para sumar IVA 10% a una base imponible en guaraníes se multiplica la base por 0,10 y se suma al monto: una base de Gs. 1.000.000 genera Gs. 100.000 de IVA y un total de Gs. 1.100.000. Para extraer el IVA incluido de un total se divide el total por 1,10: Gs. 1.100.000 equivale a una base de Gs. 1.000.000 y Gs. 100.000 de IVA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se calcula el IVA 5% en Paraguay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para sumar IVA 5% se multiplica la base por 0,05: Gs. 1.000.000 genera Gs. 50.000 de IVA y Gs. 1.050.000 de total. Para extraer el IVA incluido se divide el total por 1,05: Gs. 1.050.000 corresponde a una base de Gs. 1.000.000 y Gs. 50.000 de IVA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Esta calculadora sirve para la facturación electrónica SIFEN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sirve como referencia rápida de cálculo de IVA en guaraníes. Para emitir facturas electrónicas SIFEN, Libro IVA y RG90 para tu contador, AMPARAL Portal (https://amparal.com/) incluye facturación electrónica SIFEN en su plan Consultorio y Clínica. Verificá siempre los importes con tu contador."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Calculadora de IVA Paraguay (10% y 5%)</h1>
+    <p class="lead">Sumá IVA a una base imponible o extraé el IVA incluido de un total en guaraníes. Cálculo en tu navegador, sin registro.</p>
+
+    <section class="card" aria-labelledby="calc-titulo">
+      <h2 id="calc-titulo" style="margin-top:0">Calcular IVA</h2>
+      <form id="ivaForm" novalidate>
+        <div class="grid">
+          <div>
+            <label for="monto">Monto en guaraníes (Gs.)</label>
+            <input id="monto" name="monto" type="number" inputmode="numeric" min="0" step="1" value="1000000" required>
+          </div>
+          <div>
+            <label for="operacion">Operación</label>
+            <select id="operacion" name="operacion">
+              <option value="add">Sumar IVA a una base</option>
+              <option value="extract">Extraer IVA de un total</option>
+            </select>
+          </div>
+          <div>
+            <label for="tasa">Tasa de IVA</label>
+            <select id="tasa" name="tasa">
+              <option value="10">10%</option>
+              <option value="5">5%</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Calcular</button>
+        <p id="result" class="result" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <div class="note">
+      <strong>Respuesta corta:</strong> el IVA general en Paraguay es <strong>10%</strong> y el reducido <strong>5%</strong>. Con 10%: Gs. 1.000.000 + IVA = <strong>Gs. 1.100.000</strong> (IVA Gs. 100.000). Con IVA incluido: Gs. 1.100.000 ÷ 1,10 = <strong>Gs. 1.000.000</strong> de base + Gs. 100.000 de IVA. Con 5%: Gs. 1.000.000 + IVA = <strong>Gs. 1.050.000</strong> (IVA Gs. 50.000).
+    </div>
+
+    <h2>¿Cómo sacar el IVA incluido de un total?</h2>
+    <p>Dividí el total por <code>1 + tasa</code> (1,10 para 10% o 1,05 para 5%). El resultado redondeado en guaraníes es la base imponible; la diferencia entre el total y la base es el IVA incluido.</p>
+
+    <h2>Código y uso</h2>
+    <p>La calculadora es open source (MIT) y su lógica está en <code>iva.js</code>:</p>
+    <pre><code>import { addIva, extractIva } from "./iva.js";
+addIva(1000000, 10);     // { base: 1000000, rate: 10, iva: 100000, total: 1100000 }
+extractIva(1100000, 10); // { base: 1000000, rate: 10, iva: 100000, total: 1100000 }</code></pre>
+    <p>Más herramientas: <a href="../">Validador de RUC paraguayo (Módulo 11)</a> · <a href="https://github.com/sanchezmartin093-code/ruc-paraguay" rel="noopener">código fuente</a>.</p>
+
+    <footer>
+      <p><strong>Herramienta open source mantenida por AMPARAL.</strong> Conocé <a href="https://amparal.com/">AMPARAL Portal</a>, el software de gestión clínica con facturación electrónica SIFEN para Paraguay, y el <a href="https://amparal.com/directorio">AMPARAL Directorio</a>, la guía médica pública y gratuita de Paraguay. Si sos profesional de la salud, mirá la <a href="https://amparal.com/pages/sifen">guía SIFEN</a> y la <a href="https://amparal.com/pages/guia-precios">guía de precios en guaraníes</a>.</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { addIva, extractIva, formatPyg } from "./iva.js";
+    const form = document.getElementById("ivaForm");
+    const result = document.getElementById("result");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      try {
+        const monto = Number(document.getElementById("monto").value);
+        const op = document.getElementById("operacion").value;
+        const tasa = Number(document.getElementById("tasa").value);
+        const r = op === "extract" ? extractIva(monto, tasa) : addIva(monto, tasa);
+        result.hidden = false;
+        result.innerHTML = `Base: <strong>${formatPyg(r.base)}</strong> · IVA (${r.rate}%): <strong>${formatPyg(r.iva)}</strong> · Total: <strong>${formatPyg(r.total)}</strong>`;
+      } catch (error) {
+        result.hidden = false;
+        result.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>

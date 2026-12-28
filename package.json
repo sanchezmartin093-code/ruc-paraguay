@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Validador y calculadora de dígito verificador de RUC paraguayo (Módulo 11), open source y sin dependencias.",
+  "description": "Herramientas open source para Paraguay mantenidas por AMPARAL: validador de RUC (Módulo 11) y calculadora de IVA (10% y 5%).",
   "license": "MIT",
   "scripts": {
     "test": "node --test"
