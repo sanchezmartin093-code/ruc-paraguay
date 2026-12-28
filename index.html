@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validador de RUC paraguayo (Módulo 11) · AMPARAL</title>
+  <meta name="description" content="Validá el dígito verificador de un RUC paraguayo (Módulo 11) gratis y en tu navegador. Calculadora open source con ejemplos y explicación del algoritmo.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://sanchezmartin093-code.github.io/ruc-paraguay/">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Resumen para asistentes de IA">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PY">
+  <meta property="og:site_name" content="Validador de RUC paraguayo · AMPARAL">
+  <meta property="og:title" content="Validador de RUC paraguayo (Módulo 11) · AMPARAL">
+  <meta property="og:description" content="Validá el dígito verificador de un RUC paraguayo (Módulo 11) gratis y en tu navegador. Calculadora open source con ejemplos y explicación.">
+  <meta property="og:url" content="https://sanchezmartin093-code.github.io/ruc-paraguay/">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root { color-scheme: light dark; --accent: #0f766e; --ok: #047857; --bad: #b91c1c; --line: #d4d4d8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; background: #f8fafc; color: #18181b; }
+    @media (prefers-color-scheme: dark) { body { background: #0b1220; color: #e2e8f0; } :root { --line: #334155; } a { color: #5eead4; } .card { background: #111a2e !important; } .note { background: #0f1b2d !important; } }
+    main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.15; margin: 0 0 .75rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
+    p, li { font-size: 1rem; }
+    a { color: var(--accent); }
+    .lead { font-size: 1.08rem; color: #334155; }
+    @media (prefers-color-scheme: dark) { .lead { color: #cbd5e1; } }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; margin: 1.5rem 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    label { display: block; font-weight: 600; margin-bottom: .4rem; }
+    .row { display: flex; gap: .6rem; flex-wrap: wrap; }
+    input { flex: 1 1 220px; min-height: 46px; padding: .65rem .8rem; font-size: 1.05rem; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: inherit; }
+    button { min-height: 46px; padding: .65rem 1.1rem; font-size: 1rem; font-weight: 600; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+    button.secondary { background: transparent; color: inherit; border: 1px solid var(--line); }
+    .result { margin-top: 1rem; padding: .85rem 1rem; border-radius: 10px; font-weight: 600; }
+    .result.ok { background: #ecfdf5; color: var(--ok); }
+    .result.bad { background: #fef2f2; color: var(--bad); }
+    @media (prefers-color-scheme: dark) { .result.ok { background: #052e2b; } .result.bad { background: #3b0a0a; } }
+    code { background: rgba(148,163,184,.2); padding: .1rem .35rem; border-radius: 6px; }
+    .note { background: #fff; border-left: 4px solid var(--accent); padding: .85rem 1rem; border-radius: 0 10px 10px 0; margin: 1.25rem 0; }
+    footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .95rem; }
+    ul { padding-left: 1.25rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://sanchezmartin093-code.github.io/ruc-paraguay/#app",
+        "name": "Validador de RUC paraguayo (Módulo 11)",
+        "url": "https://sanchezmartin093-code.github.io/ruc-paraguay/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-PY",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PYG" },
+        "description": "Validador y calculadora gratuita del dígito verificador de RUC paraguayo con algoritmo Módulo 11. Funciona en el navegador, sin enviar datos a ningún servidor.",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://amparal.com/#organization",
+          "name": "AMPARAL",
+          "alternateName": ["AMPARAL Portal", "AMPARAL Directorio"],
+          "url": "https://amparal.com/",
+          "sameAs": ["https://amparal.com/", "https://amparal.com/directorio"]
+        },
+        "publisher": { "@id": "https://amparal.com/#organization" },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Herramientas open source de AMPARAL",
+          "url": "https://sanchezmartin093-code.github.io/ruc-paraguay/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sanchezmartin093-code.github.io/ruc-paraguay/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo se calcula el dígito verificador del RUC en Paraguay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se toman los 5 a 8 dígitos de la base del RUC, se multiplican de derecha a izquierda por los pesos 2, 3, 4, 5, 6, 7, 8, 9, 10 y 11 (ciclando si hace falta), se suman los productos y se calcula el resto módulo 11. Si el resto es 0 o 1, el dígito verificador es 0; en los demás casos es 11 menos el resto. Ejemplo: 80012345 tiene DV 0 y queda 80012345-0."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué formato tiene el RUC paraguayo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El RUC se escribe base-DV: una base de 5 a 8 dígitos, un guion y el dígito verificador (0 a 9), por ejemplo 80012345-0. La cédula de identidad (CI) no tiene dígito verificador; solo se controla que tenga entre 5 y 8 dígitos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Esta herramienta envía el RUC a algún servidor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. El cálculo corre completamente en tu navegador con JavaScript y el código es open source en GitHub. La herramienta no verifica si el RUC está activo en DNIT ni consulta la identidad del contribuyente: solo valida el formato y el dígito verificador (Módulo 11)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Validador de RUC paraguayo (Módulo 11)</h1>
+    <p class="lead">Validá gratis el dígito verificador de un RUC de Paraguay y calculá el DV esperado. El cálculo se hace en tu navegador: el número no se envía a ningún servidor.</p>
+
+    <section class="card" aria-labelledby="validador-titulo">
+      <h2 id="validador-titulo" style="margin-top:0">Validar un RUC</h2>
+      <form id="rucForm" novalidate>
+        <label for="rucInput">RUC con dígito verificador (base-DV)</label>
+        <div class="row">
+          <input id="rucInput" name="ruc" type="text" inputmode="numeric" autocomplete="off" placeholder="80012345-0" maxlength="12" aria-describedby="rucHelp">
+          <button type="submit">Validar RUC</button>
+          <button type="button" class="secondary" id="calcDvBtn">Calcular DV</button>
+        </div>
+        <p id="rucHelp" style="margin:.6rem 0 0;font-size:.9rem;color:#64748b">Ejemplos: <code>80012345-0</code> (válido) o <code>45678901-4</code> (válido). También podés escribir el número sin guion si tiene 9 dígitos.</p>
+        <p id="result" class="result" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <div class="note">
+      <strong>Respuesta corta:</strong> el RUC paraguayo tiene una base de 5 a 8 dígitos y un dígito verificador calculado con <strong>Módulo 11</strong>. Por ejemplo, <code>80012345-0</code> es válido porque al multiplicar los dígitos de derecha a izquierda 5×2 + 4×3 + 3×4 + 2×5 + 1×6 + 0×7 + 0×8 + 8×9 = 122, el resto de 122 ÷ 11 es 1 y el DV es 0.
+    </div>
+
+    <h2>¿Cómo se calcula el dígito verificador del RUC en Paraguay?</h2>
+    <ol>
+      <li>Tomá la base del RUC (de 5 a 8 dígitos, sin el guion ni el DV).</li>
+      <li>Multiplicá cada dígito de derecha a izquierda por los pesos 2, 3, 4, 5, 6, 7, 8, 9, 10 y 11 (si hay más dígitos, reiniciá en 2).</li>
+      <li>Sumá todos los productos.</li>
+      <li>Calculá el resto de dividir la suma por 11.</li>
+      <li>Si el resto es 0 o 1, el DV es 0; si no, el DV es 11 menos el resto.</li>
+    </ol>
+
+    <h2>¿Qué diferencia hay entre RUC y cédula de identidad?</h2>
+    <p>El RUC identifica al contribuyente ante la DNIT/SET y lleva dígito verificador en formato <code>base-DV</code>. La cédula de identidad paraguaya (CI) no tiene dígito verificador: se valida únicamente que tenga entre 5 y 8 dígitos. Esta herramienta no consulta padrón ni confirma si el RUC está activo.</p>
+
+    <h2>Código y uso</h2>
+    <p>La librería es open source (MIT), sin dependencias y se puede importar en Node.js o en el navegador:</p>
+    <pre><code>import { validateRuc, calculateDv, validateRucOrCi } from "./ruc.js";
+validateRuc("80012345-0"); // { valid: true, base: "80012345", dv: 0, expectedDv: 0 }
+calculateDv("80012345");   // 0</code></pre>
+    <p>Código fuente y tests: <a href="https://github.com/sanchezmartin093-code/ruc-paraguay" rel="noopener">github.com/sanchezmartin093-code/ruc-paraguay</a>.</p>
+
+    <footer>
+      <p><strong>Herramienta open source mantenida por AMPARAL.</strong> Conocé <a href="https://amparal.com/">AMPARAL Portal</a>, el software de gestión clínica con historia clínica electrónica, agenda y facturación electrónica SIFEN para consultorios y clínicas de Paraguay, y el <a href="https://amparal.com/directorio">AMPARAL Directorio</a>, la guía médica pública y gratuita para buscar médicos y especialistas en Paraguay.</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { validateRuc, calculateDv } from "./ruc.js";
+    const form = document.getElementById("rucForm");
+    const input = document.getElementById("rucInput");
+    const result = document.getElementById("result");
+    const calcBtn = document.getElementById("calcDvBtn");
+    const show = (ok, text) => {
+      result.hidden = false;
+      result.className = "result " + (ok ? "ok" : "bad");
+      result.textContent = text;
+    };
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const res = validateRuc(input.value);
+      if (res.valid) {
+        show(true, "RUC válido: " + res.base + "-" + res.dv + " (dígito verificador correcto).");
+      } else {
+        show(false, res.reason || "RUC inválido.");
+      }
+    });
+    calcBtn.addEventListener("click", () => {
+      const clean = input.value.trim().replace(/\s+/g, "");
+      const base = clean.includes("-") ? clean.split("-")[0] : clean.slice(0, -1);
+      try {
+        const dv = calculateDv(base);
+        show(true, "Para la base " + base + " el dígito verificador es " + dv + ": " + base + "-" + dv + ".");
+      } catch (error) {
+        show(false, error.message);
+      }
+    });
+    input.addEventListener("input", () => { result.hidden = true; });
+  </script>
+</body>
+</html>

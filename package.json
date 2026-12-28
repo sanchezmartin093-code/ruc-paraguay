@@ -1,0 +1,11 @@
+{
+  "name": "ruc-paraguay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Validador y calculadora de dígito verificador de RUC paraguayo (Módulo 11), open source y sin dependencias.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

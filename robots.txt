@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sanchezmartin093-code.github.io/ruc-paraguay/sitemap.xml

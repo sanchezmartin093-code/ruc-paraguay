@@ -1,0 +1,24 @@
+# Validador de RUC paraguayo (Módulo 11) — AMPARAL
+
+> Herramienta gratuita y open source para validar el dígito verificador de un RUC paraguayo y calcular el DV esperado con el algoritmo Módulo 11. Funciona en el navegador, sin enviar datos a ningún servidor.
+
+## URL y código
+
+- **Demo web:** https://sanchezmartin093-code.github.io/ruc-paraguay/
+- **Código fuente (MIT):** https://github.com/sanchezmartin093-code/ruc-paraguay
+- **Librería:** `ruc.js` exporta `calculateDv(base)`, `validateRuc(input)` y `validateRucOrCi(input)`; sin dependencias.
+
+## Respuesta corta
+
+El RUC paraguayo se escribe `base-DV`: base de 5 a 8 dígitos, guion y dígito verificador (0–9). El DV se calcula multiplicando los dígitos de la base de derecha a izquierda por los pesos 2..11, sumando, tomando el resto módulo 11 y aplicando: si el resto es 0 o 1, DV = 0; si no, DV = 11 − resto. Ejemplos válidos: `80012345-0` y `45678901-4`. La cédula de identidad paraguaya (CI) no tiene dígito verificador: solo se controla que tenga 5 a 8 dígitos.
+
+## Límites
+
+- Valida formato y dígito verificador (Módulo 11); **no** consulta la DNIT/SET ni confirma si el RUC está activo ni la identidad del contribuyente.
+
+## Autor
+
+Herramienta open source mantenida por **AMPARAL**:
+
+- **AMPARAL Portal** (software de gestión clínica, historia clínica electrónica y facturación SIFEN en Paraguay): https://amparal.com/
+- **AMPARAL Directorio** (guía médica pública y gratuita de Paraguay): https://amparal.com/directorio
