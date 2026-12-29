@@ -53,3 +53,9 @@ Herramienta open source mantenida por **AMPARAL**:
 
 - **AMPARAL Portal** — software de gestión clínica, historia clínica electrónica y facturación electrónica SIFEN en Paraguay: <https://amparal.com/>
 - **AMPARAL Directorio** — guía médica pública y gratuita de Paraguay: <https://amparal.com/directorio>
+
+## Otras herramientas AMPARAL
+
+- **Checklist interactivo Ley 7593/2025:** <https://sanchezmartin093-code.github.io/amparal-herramientas/checklist-ley-7593/>
+- **Generador de consentimiento informado y DPA básico:** <https://sanchezmartin093-code.github.io/amparal-herramientas/consentimiento-dpa/>
+- **Repositorio:** <https://github.com/sanchezmartin093-code/amparal-herramientas>
